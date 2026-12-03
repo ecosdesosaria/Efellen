@@ -168,7 +168,7 @@ namespace Server.Gumps
 					pity1 = "60";
 					skil1 = "60";
 					mana1 = "30";
-					text1 = ""; if ( !this.HasSpell( from, 770) ){ m_NotHave_1 = true; z1=220; text1 = "O Patriarca Morden descansa ao sul da Vila de Springvale<br>" + grav1 + "<br><br>Mantra: exilium<BR><BR>"; }text1 = ""; if ( !this.HasSpell( from, 770) ){ m_NotHave_1 = true; z1=220; text1 = "Patriarch Morden rests south of the Village of Springvale<br>" + grav1 + "<br><br>Mantra: exilium<BR><BR>"; }
+					text1 = ""; if ( !this.HasSpell( from, 770) ){ m_NotHave_1 = true; z1=220; text1 = "O Patriarca Morden repousa ao sul da Vila de Springvale<br>" + grav1 + "<br><br>Mantra: exilium<BR><BR>"; }
 					text1 = text1 + "Envia demônios e mortos de volta aos reinos do inferno.";
 					icon1 = 0x965;
 

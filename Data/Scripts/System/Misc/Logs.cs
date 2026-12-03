@@ -768,6 +768,407 @@ namespace Server.Misc
 
 		/////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+		private static readonly Dictionary<string, string> m_QuestExactTranslations = new Dictionary<string, string>( StringComparer.OrdinalIgnoreCase )
+		{
+			{ "has reanimated a flesh golem", "reanimou um golem de carne" },
+			{ "had all of their coins turn to lead after drinking from a strange pool", "teve todas as suas moedas transformadas em chumbo após beber de uma fonte misteriosa" },
+			{ "had an item vanish after drinking from a strange pool", "viu um de seus itens desaparecer após beber de uma fonte misteriosa" },
+			{ "found a chest full of treasure in some strange pool", "encontrou um baú cheio de tesouro em uma fonte misteriosa" },
+			{ "had all of their meager coins turn to gold after drinking from a strange pool", "teve todas as suas míseras moedas transformadas em ouro após beber de uma fonte misteriosa" },
+			{ "has created the gem of immortality", "criou a Gema da Imortalidade" },
+			{ "has obtained Satan's orb of the abyss", "obteve o Orbe do Abismo de Satan" },
+			{ "has become a priest", "tornou-se sacerdote" },
+			{ "has obtained the power of the air titan", "obteve o poder do Titã do Ar" },
+			{ "has obtained the power of the earth titan", "obteve o poder do Titã da Terra" },
+			{ "has obtained the power of the fire titan", "obteve o poder do Titã do Fogo" },
+			{ "has obtained the power of the water titan", "obteve o poder do Titã da Água" },
+			{ "has obtained the blackrock serpent of chaos", "obteve a Serpente de Rocha Negra do Caos" },
+			{ "has obtained the blackrock serpent of order", "obteve a Serpente de Rocha Negra da Ordem" },
+			{ "has obtained the blackrock serpent of balance", "obteve a Serpente de Rocha Negra do Equilíbrio" },
+			{ "has obtained the shard of hatred", "obteve o Fragmento do Ódio" },
+			{ "has obtained the shard of falsehood", "obteve o Fragmento da Falsidade" },
+			{ "has obtained the shard of cowardice", "obteve o Fragmento da Covardia" },
+			{ "has subdued the serpent of order", "subjugou a Serpente da Ordem" },
+			{ "has subdued the serpent of chaos", "subjugou a Serpente do Caos" },
+			{ "defeated Vordinax the Caddellite Dragon", "derrotou Vordinax, o Dragão de Cadelita" },
+			{ "defeated Arachnar the Deep Crawler", "derrotou Arachnar, o Rastejante das Profundezas" },
+			{ "defeated Xurtzar the caddellite dragon", "derrotou Xurtzar, o Dragão de Cadelita" },
+			{ "defeated Surtaz the Fallen", "derrotou Surtaz, o Caído" },
+			{ "defeated Vulcrum of the Flame", "derrotou Vulcrum das Chamas" },
+			{ "defeated Mangar and escaped Skara Brae", "derrotou Mangar e escapou de Skara Brae" },
+			{ "has found Frankenstein's Journal.", "encontrou o Diário de Frankenstein." },
+			{ "has found a Book of Questing.", "encontrou um Livro de Missões." },
+			{ "has become a Titan of Ether.", "tornou-se um Titã do Éter." },
+			{ "has found a Pagan armor artifact.", "encontrou um artefato de armadura Pagã." },
+			{ "has found a Pagan shield artifact.", "encontrou um artefato de escudo Pagão." },
+			{ "has found a Pagan weapon artifact.", "encontrou um artefato de arma Pagã." },
+			{ "has obtained the Codex of Ultimate Wisdom.", "obteve o Códex da Sabedoria Suprema." }
+		};
+
+		private static readonly Dictionary<string, string> m_QuestItemTranslations = new Dictionary<string, string>( StringComparer.OrdinalIgnoreCase )
+		{
+			{ "heart of ash", "o Coração de Cinzas" },
+			{ "Lidless Eye", "o Olho Sem Pálpebras" },
+			{ "mystical wax", "a Cera Mística" },
+			{ "vampire teeth", "os Dentes de Vampiro" },
+			{ "face of the ancient king", "a Face do Rei Antigo" },
+			{ "wand of Talosh", "a Varinha de Talosh" },
+			{ "head of Urg", "a Cabeça de Urg" },
+			{ "flame of Dramulox", "a Chama de Dramulox" },
+			{ "crown of Vorgol", "a Coroa de Vorgol" },
+			{ "claw of Saramon", "a Garra de Saramon" },
+			{ "horn of the frozen hells", "o Chifre dos Infernos Congelados" },
+			{ "elemental salt", "o Sal Elemental" },
+			{ "eye of plagues", "o Olho das Pragas" },
+			{ "hair of the earth", "o Cabelo da Terra" },
+			{ "skull of Turlox", "o Crânio de Turlox" },
+			{ "tattered robe of Mezlo", "o Manto Esfarrapado de Mezlo" },
+			{ "blood of the forest", "o Sangue da Floresta" },
+			{ "cinders of life", "as Cinzas da Vida" },
+			{ "crystal scales", "as Escamas de Cristal" },
+			{ "chest of suffering", "o Baú do Sofrimento" },
+			{ "whip from below", "o Chicote das Profundezas" },
+			{ "scale of the sea", "a Escama do Mar" },
+			{ "braclet of war", "o Bracelete da Guerra" },
+			{ "bracelet of war", "o Bracelete da Guerra" },
+			{ "stump of the ancients", "o Toco dos Antigos" },
+			{ "dark blood", "o Sangue Sombrio" },
+			{ "firescale tooth", "o Dente Escama-de-Fogo" },
+			{ "ichor of Xthizx", "o Icor de Xthizx" },
+			{ "heart of a vampire queen", "o Coração de uma Rainha Vampira" },
+			{ "hourglass of ages", "a Ampulheta das Eras" },
+			{ "shackles of Saramak", "os Grilhões de Saramak" },
+			{ "mouth of embers", "a Boca de Brasas" },
+			{ "cowl of shadegloom", "o Capuz de Shadegloom" },
+			{ "wedding dress of virtue", "o Vestido de Noiva da Virtude" },
+			{ "lilly pad of the bog", "a Vitória-Régia do Pântano" },
+			{ "immortal bones", "os Ossos Imortais" },
+			{ "staff of scorn", "o Cajado do Desprezo" },
+			{ "mind of allurement", "a Mente da Sedução" },
+			{ "mask of the ghost", "a Máscara do Fantasma" },
+			{ "dead venom flies", "as Moscas Venenosas Mortas" },
+			{ "branch of the reaper", "o Ramo do Ceifador" },
+			{ "ink of the deep", "a Tinta das Profundezas" },
+			{ "amulet of the stygian abyss", "o Amuleto do Abismo Estígio" },
+			{ "skin of the guardian", "a Pele do Guardião" },
+			{ "orb of the fallen wizard", "o Orbe do Mago Caído" },
+			{ "bleeding crystal", "o Cristal Sangrento" },
+			{ "jade idol of Nesfatiti", "o Ídolo de Jade de Nesfatiti" },
+			{ "scroll of Abraxus", "o Pergaminho de Abraxus" },
+			{ "sphere of the dark circle", "a Esfera do Círculo Sombrio" },
+			{ "urn of Ulmarek's ashes", "a Urna com as Cinzas de Ulmarek" },
+			{ "crystal of everfrost", "o Cristal do Gelo Eterno" },
+			{ "tablet of the wizard wars", "a Tábua das Guerras Arcanas" },
+			{ "stone of the night gargoyle", "a Pedra da Gárgula Noturna" },
+			{ "pearl of Neptune", "a Pérola de Netuno" },
+			{ "Black Beard's brandy", "o Conhaque do Barba Negra" },
+			{ "lamp of the desert", "a Lâmpada do Deserto" },
+			{ "azure dust", "a Poeira Lazúli" },
+			{ "skull of Azerok", "o Crânio de Azerok" },
+			{ "egg of the harpy hen", "o Ovo da Harpia" },
+			{ "bone of the frost giant", "o Osso do Gigante de Gelo" },
+			{ "mind of silver", "a Mente de Prata" },
+			{ "scale of Scarthis", "a Escama de Scarthis" },
+			{ "Breath of Air", "o Sopro do Ar" },
+			{ "Tongue of Flame", "a Língua de Chama" },
+			{ "Heart of Earth", "o Coração da Terra" },
+			{ "Tear of the Seas", "a Lágrima dos Mares" },
+			{ "Obelisk Tip", "a Ponta do Obelisco" },
+			{ "Chest of Virtue", "o Baú da Virtude" },
+			{ "Vortex Cube", "o Cubo do Vórtice" },
+			{ "Key of Law", "a Chave da Lei" },
+			{ "Key of Balance", "a Chave do Equilíbrio" },
+			{ "Key of Chaos", "a Chave do Caos" },
+			{ "red Void Crystal", "o Cristal do Vazio Vermelho" },
+			{ "blue Void Crystal", "o Cristal do Vazio Azul" },
+			{ "green Void Crystal", "o Cristal do Vazio Verde" },
+			{ "yellow Void Crystal", "o Cristal do Vazio Amarelo" },
+			{ "white Void Crystal", "o Cristal do Vazio Branco" },
+			{ "purple Void Crystal", "o Cristal do Vazio Roxo" },
+			{ "Book of Truth", "o Livro da Verdade" },
+			{ "Bell of Courage", "o Sino da Coragem" },
+			{ "Candle of Love", "a Vela do Amor" },
+			{ "Scales of Ethicality", "a Balança da Ética" },
+			{ "Orb of Logic", "o Orbe da Lógica" },
+			{ "Lantern of Discipline", "a Lanterna da Disciplina" },
+			{ "Convex Lense", "a Lente Convexa" },
+			{ "Concave Lense", "a Lente Côncava" },
+			{ "Rune of Compassion", "a Runa da Compaixão" },
+			{ "Rune of Honesty", "a Runa da Honestidade" },
+			{ "Rune of Honor", "a Runa da Honra" },
+			{ "Rune of Humility", "a Runa da Humildade" },
+			{ "Rune of Justice", "a Runa da Justiça" },
+			{ "Rune of Sacrifice", "a Runa do Sacrifício" },
+			{ "Rune of Spirituality", "a Runa da Espiritualidade" },
+			{ "Rune of Valor", "a Runa da Bravura" }
+		};
+
+		private static readonly Dictionary<string, string> m_QuestLordTranslations = new Dictionary<string, string>( StringComparer.OrdinalIgnoreCase )
+		{
+			{ "the Titan of Air", "o Titã do Ar" },
+			{ "the Titan of Earth", "o Titã da Terra" },
+			{ "the Titan of Fire", "o Titã do Fogo" },
+			{ "the Titan of Water", "o Titã da Água" },
+			{ "the Bane of Insanity", "a Ruína da Insanidade" },
+			{ "the Bane of Anarchy", "a Ruína da Anarquia" },
+			{ "the Bane of Wantoness", "a Ruína da Devassidão" },
+			{ "the Serpent of Order", "a Serpente da Ordem" },
+			{ "the Serpent of Chaos", "a Serpente do Caos" }
+		};
+
+		private static readonly Dictionary<string, string> m_GolemTranslations = new Dictionary<string, string>( StringComparer.OrdinalIgnoreCase )
+		{
+			{ "a valorite golem", "um golem de valorite" },
+			{ "a verite golem", "um golem de verite" },
+			{ "an agapite golem", "um golem de agapite" },
+			{ "a golden golem", "um golem de ouro" },
+			{ "a bronze golem", "um golem de bronze" },
+			{ "a copper golem", "um golem de cobre" },
+			{ "a shadow iron golem", "um golem de ferro sombrio" },
+			{ "a dull copper golem", "um golem de cobre fosco" },
+			{ "an iron golem", "um golem de ferro" }
+		};
+
+		private static readonly Dictionary<string, string> m_ResearchBookCategories = new Dictionary<string, string>( StringComparer.OrdinalIgnoreCase )
+		{
+			{ "Wizardry", "Feitiçaria" },
+			{ "Spells", "Feitiços" },
+			{ "Conjuration", "Conjuração" },
+			{ "Abjuration", "Abjuração" },
+			{ "Mystiscm", "Misticismo" },
+			{ "Mysticism", "Misticismo" },
+			{ "Enchanting", "Encantamento" },
+			{ "Magic", "Magia" },
+			{ "Sorcery", "Bruxaria" }
+		};
+
+		private static readonly Dictionary<string, string> m_ResearchEvilAdjectivesFem = new Dictionary<string, string>( StringComparer.OrdinalIgnoreCase )
+		{
+			{ "Evil", "Maligna" },
+			{ "Vile", "Vil" },
+			{ "Sinister", "Sinistra" },
+			{ "Wicked", "Perversa" },
+			{ "Corrupt", "Corrupta" },
+			{ "Hateful", "Odiosa" },
+			{ "Malevolent", "Malevolente" },
+			{ "Nefarious", "Nefária" }
+		};
+
+		private static readonly Dictionary<string, string> m_ResearchEvilAdjectivesMasc = new Dictionary<string, string>( StringComparer.OrdinalIgnoreCase )
+		{
+			{ "Evil", "Maligno" },
+			{ "Vile", "Vil" },
+			{ "Sinister", "Sinistro" },
+			{ "Wicked", "Perverso" },
+			{ "Corrupt", "Corrupto" },
+			{ "Hateful", "Odioso" },
+			{ "Malevolent", "Malevolente" },
+			{ "Nefarious", "Nefário" }
+		};
+
+		private static string GetQuestPlayerTitle( Mobile m )
+		{
+			if ( !String.IsNullOrEmpty( m.Title ) && m.Title.Trim().Length > 0 )
+				return m.Title.Trim();
+
+			string skillTitle = GetPlayerInfo.GetSkillTitle( m );
+
+			if ( skillTitle == "Titan of Ether" )
+				skillTitle = "Titã do Éter";
+			else if ( skillTitle == "Village Idiot" )
+				skillTitle = m.Female ? "Tola da Vila" : "Tolo da Vila";
+			else if ( skillTitle.StartsWith( "Aspiring " ) )
+				skillTitle = "Aspirante a " + skillTitle.Substring( 9 );
+
+			return ( m.Female ? "a " : "o " ) + skillTitle;
+		}
+
+		private static string TranslateQuestItem( string itemName )
+		{
+			if ( String.IsNullOrEmpty( itemName ) )
+				return itemName;
+
+			string translated;
+			if ( m_QuestItemTranslations.TryGetValue( itemName.Trim(), out translated ) )
+				return translated;
+
+			return "o(a) " + itemName.Trim();
+		}
+
+		private static string TranslateLordName( string creature )
+		{
+			if ( String.IsNullOrEmpty( creature ) )
+				return creature;
+
+			string trimmed = creature.Trim();
+
+			string translated;
+			if ( m_QuestLordTranslations.TryGetValue( trimmed, out translated ) )
+				return translated;
+
+			const string prisonSuffix = " from the Magical Prison";
+			if ( trimmed.EndsWith( prisonSuffix, StringComparison.OrdinalIgnoreCase ) )
+				return trimmed.Substring( 0, trimmed.Length - prisonSuffix.Length ) + " da Prisão Mágica";
+
+			const string shadowlordSuffix = " the Shadowlord";
+			if ( trimmed.EndsWith( shadowlordSuffix, StringComparison.OrdinalIgnoreCase ) )
+				return trimmed.Substring( 0, trimmed.Length - shadowlordSuffix.Length ) + ", o Senhor das Sombras";
+
+			return trimmed;
+		}
+
+		private static string TranslateResearchBook( string bookText )
+		{
+			if ( String.IsNullOrEmpty( bookText ) )
+				return bookText;
+
+			bool hasDot = bookText.EndsWith( "." );
+			string work = hasDot ? bookText.Substring( 0, bookText.Length - 1 ).Trim() : bookText.Trim();
+
+			string owner = null;
+			string bookPart = null;
+
+			int idxPossessive = work.IndexOf( "'s " );
+			if ( idxPossessive > 0 )
+			{
+				owner = work.Substring( 0, idxPossessive );
+				bookPart = work.Substring( idxPossessive + 3 );
+			}
+			else
+			{
+				int idxApostrophe = work.IndexOf( "' " );
+				if ( idxApostrophe > 0 )
+				{
+					owner = work.Substring( 0, idxApostrophe );
+					bookPart = work.Substring( idxApostrophe + 2 );
+				}
+			}
+
+			if ( owner == null || String.IsNullOrEmpty( bookPart ) )
+				return bookText;
+
+			if ( bookPart.EndsWith( "Spellbook", StringComparison.OrdinalIgnoreCase ) )
+			{
+				string adjPart = bookPart.Substring( 0, bookPart.Length - "Spellbook".Length ).Trim();
+				string adjPt = "";
+				if ( adjPart.Length > 0 && !m_ResearchEvilAdjectivesMasc.TryGetValue( adjPart, out adjPt ) )
+					adjPt = adjPart;
+
+				return "o Grimório" + ( adjPt.Length > 0 ? " " + adjPt : "" ) + " de " + owner + ( hasDot ? "." : "" );
+			}
+
+			int idxOf = bookPart.IndexOf( " Of ", StringComparison.OrdinalIgnoreCase );
+			if ( idxOf <= 0 )
+				return bookText;
+
+			string bookType = bookPart.Substring( 0, idxOf ).Trim();
+			string topicRaw = bookPart.Substring( idxOf + 4 ).Trim();
+
+			if ( bookType.Length > 1 )
+				bookType = Char.ToUpper( bookType[0] ) + bookType.Substring( 1 );
+
+			string topicPt = topicRaw;
+			string[] topicParts = topicRaw.Split( new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries );
+			if ( topicParts.Length == 1 )
+			{
+				string catPt;
+				if ( m_ResearchBookCategories.TryGetValue( topicParts[0], out catPt ) )
+					topicPt = catPt;
+			}
+			else if ( topicParts.Length == 2 )
+			{
+				string catPt;
+				string adjPt;
+				if ( m_ResearchBookCategories.TryGetValue( topicParts[1], out catPt ) )
+				{
+					bool mascCat = topicParts[1].Equals( "Spells", StringComparison.OrdinalIgnoreCase )
+						|| topicParts[1].Equals( "Mystiscm", StringComparison.OrdinalIgnoreCase )
+						|| topicParts[1].Equals( "Mysticism", StringComparison.OrdinalIgnoreCase )
+						|| topicParts[1].Equals( "Enchanting", StringComparison.OrdinalIgnoreCase );
+
+					Dictionary<string, string> adjMap = mascCat ? m_ResearchEvilAdjectivesMasc : m_ResearchEvilAdjectivesFem;
+					if ( !adjMap.TryGetValue( topicParts[0], out adjPt ) )
+						adjPt = topicParts[0];
+
+					topicPt = catPt + " " + adjPt;
+				}
+			}
+
+			return "o " + bookType + " de " + topicPt + " de " + owner + ( hasDot ? "." : "" );
+		}
+
+		private static string TranslateQuestText( string sText )
+		{
+			if ( String.IsNullOrEmpty( sText ) )
+				return "";
+
+			string trimmed = sText.Trim();
+
+			string exact;
+			if ( m_QuestExactTranslations.TryGetValue( trimmed, out exact ) )
+				return exact;
+
+			const string prefixPrison = "has discovered ";
+			const string suffixPrison = " locked in a Magical Prison";
+			if ( trimmed.StartsWith( prefixPrison, StringComparison.OrdinalIgnoreCase ) && trimmed.EndsWith( suffixPrison, StringComparison.OrdinalIgnoreCase ) )
+			{
+				string prisoner = trimmed.Substring( prefixPrison.Length, trimmed.Length - prefixPrison.Length - suffixPrison.Length );
+				return "descobriu " + prisoner + " aprisionado(a) em uma Prisão Mágica";
+			}
+
+			const string coreSuffix = " with the dark core of Exodus";
+			if ( trimmed.StartsWith( "had ", StringComparison.OrdinalIgnoreCase ) && trimmed.IndexOf( " built", StringComparison.OrdinalIgnoreCase ) >= 0 )
+			{
+				bool hasCore = trimmed.EndsWith( coreSuffix, StringComparison.OrdinalIgnoreCase );
+				string coreText = hasCore ? " com o núcleo sombrio de Exodus" : "";
+				string withoutCore = hasCore ? trimmed.Substring( 0, trimmed.Length - coreSuffix.Length ) : trimmed;
+
+				if ( withoutCore.EndsWith( " built", StringComparison.OrdinalIgnoreCase ) )
+				{
+					string golemRaw = withoutCore.Substring( 4, withoutCore.Length - 4 - " built".Length ).Trim();
+					string golemPt;
+					if ( !m_GolemTranslations.TryGetValue( golemRaw, out golemPt ) )
+						golemPt = golemRaw;
+
+					return "mandou construir " + golemPt + coreText;
+				}
+			}
+
+			const string prefixObtained = "has obtained the ";
+			if ( trimmed.StartsWith( prefixObtained, StringComparison.OrdinalIgnoreCase ) )
+			{
+				string item = trimmed.Substring( prefixObtained.Length );
+				return "obteve " + TranslateQuestItem( item );
+			}
+
+			const string prefixFound = "has found the ";
+			if ( trimmed.StartsWith( prefixFound, StringComparison.OrdinalIgnoreCase ) )
+			{
+				bool hasDot = trimmed.EndsWith( "." );
+				string item = trimmed.Substring( prefixFound.Length );
+				if ( hasDot )
+					item = item.Substring( 0, item.Length - 1 );
+
+				return "encontrou " + TranslateQuestItem( item ) + ( hasDot ? "." : "" );
+			}
+
+			const string prefixDefeated = "defeated ";
+			if ( trimmed.StartsWith( prefixDefeated, StringComparison.OrdinalIgnoreCase ) )
+			{
+				return "derrotou " + trimmed.Substring( prefixDefeated.Length );
+			}
+
+			const string prefixEncontrou = "encontrou ";
+			if ( trimmed.StartsWith( prefixEncontrou, StringComparison.OrdinalIgnoreCase ) )
+			{
+				return "encontrou " + TranslateResearchBook( trimmed.Substring( prefixEncontrou.Length ) );
+			}
+
+			return sText;
+		}
+
+		/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 		public static string LogSlayingLord( Mobile m, string creature )
 		{
 			if ( m != null )
@@ -778,8 +1179,7 @@ namespace Server.Misc
 				if ( m is PlayerMobile )
 				{
 					string sDateString = GetPlayerInfo.GetTodaysDate();
-					string sTitle = "the " + GetPlayerInfo.GetSkillTitle( m );
-					if ( m.Title != null ){ sTitle = m.Title; }
+					string sTitle = GetQuestPlayerTitle( m );
 
 					string verb = "destruiu";
 					switch( Utility.Random( 4 ) )
@@ -793,7 +1193,7 @@ namespace Server.Misc
 					PlayerMobile pm = (PlayerMobile)m;
 					if (pm.PublicInfo == true)
 					{
-						string sEvent = m.Name + " " + sTitle + " " + verb + " " + creature + "#" + sDateString;
+						string sEvent = m.Name + " " + sTitle + " " + verb + " " + TranslateLordName( creature ) + "#" + sDateString;
 						LoggingFunctions.LogEvent( sEvent, "Logging Quests" );
 					}
 				}
@@ -819,11 +1219,10 @@ namespace Server.Misc
 		public static string LogRuneOfVirtue( Mobile m, string side )
 		{
 			string sDateString = GetPlayerInfo.GetTodaysDate();
-			string sTitle = "the " + GetPlayerInfo.GetSkillTitle( m );
-			if ( m.Title != null ){ sTitle = m.Title; }
+			string sTitle = GetQuestPlayerTitle( m );
 
 			string sText = "purificou as Runas da Câmara da Virtude.";
-			if ( side == "evil" ){ sText = "corrompeu as Runas da Virtude."; }
+			if ( side == "evil" ){ sText = "corrompeu as Runas da Câmara da Virtude."; }
 
 			PlayerMobile pm = (PlayerMobile)m;
 			if (pm.PublicInfo == true)
@@ -838,13 +1237,12 @@ namespace Server.Misc
 		public static string LogGenericQuest( Mobile m, string sText )
 		{
 			string sDateString = GetPlayerInfo.GetTodaysDate();
-			string sTitle = "the " + GetPlayerInfo.GetSkillTitle( m );
-			if ( m.Title != null ){ sTitle = m.Title; }
+			string sTitle = GetQuestPlayerTitle( m );
 
 			PlayerMobile pm = (PlayerMobile)m;
 			if (pm.PublicInfo == true)
 			{
-				string sEvent = m.Name + " " + sTitle + " " + sText + "#" + sDateString;
+				string sEvent = m.Name + " " + sTitle + " " + TranslateQuestText( sText ) + "#" + sDateString;
 				LoggingFunctions.LogEvent( sEvent, "Logging Quests" );
 			}
 
@@ -854,8 +1252,7 @@ namespace Server.Misc
 		public static string LogFoundItemQuest( Mobile m, string sBox )
 		{
 			string sDateString = GetPlayerInfo.GetTodaysDate();
-			string sTitle = "the " + GetPlayerInfo.GetSkillTitle( m );
-			if ( m.Title != null ){ sTitle = m.Title; }
+			string sTitle = GetQuestPlayerTitle( m );
 
 			string sLoot = "descobriu o(a)";
 			switch( Utility.Random( 4 ) )
@@ -879,15 +1276,15 @@ namespace Server.Misc
 		public static string LogScammedBySage( Mobile m, string sBox )
 		{
 			string sDateString = GetPlayerInfo.GetTodaysDate();
-			string sTitle = "the " + GetPlayerInfo.GetSkillTitle( m );
-			if ( m.Title != null ){ sTitle = m.Title; }
+			string sTitle = GetQuestPlayerTitle( m );
 
 			string sLoot = "registrou uma queixa contra a ordem dos sábios devido a informações enganosas sobre o(a)";
+			string itemText = !String.IsNullOrEmpty( sBox ) ? " " + sBox : "";
 
 			PlayerMobile pm = (PlayerMobile)m;
 			if (pm.PublicInfo == true)
 			{
-				string sEvent = m.Name + " " + sTitle + " " + sLoot + " !"+"#" + sDateString;
+				string sEvent = m.Name + " " + sTitle + " " + sLoot + itemText + "!#" + sDateString;
 				LoggingFunctions.LogEvent( sEvent, "Logging Quests" );
 			}
 
@@ -897,8 +1294,7 @@ namespace Server.Misc
 		public static string LogQuestItem( Mobile m, string sBox )
 		{
 			string sDateString = GetPlayerInfo.GetTodaysDate();
-			string sTitle = "the " + GetPlayerInfo.GetSkillTitle( m );
-			if ( m.Title != null ){ sTitle = m.Title; }
+			string sTitle = GetQuestPlayerTitle( m );
 
 			string sLoot = "descobriu";
 			switch( Utility.Random( 4 ) )
@@ -922,8 +1318,7 @@ namespace Server.Misc
 		public static string LogQuestBody( Mobile m, string sBox )
 		{
 			string sDateString = GetPlayerInfo.GetTodaysDate();
-			string sTitle = "the " + GetPlayerInfo.GetSkillTitle( m );
-			if ( m.Title != null ){ sTitle = m.Title; }
+			string sTitle = GetQuestPlayerTitle( m );
 
 			string sLoot = "encontrou";
 			switch( Utility.Random( 4 ) )
@@ -946,7 +1341,7 @@ namespace Server.Misc
 			PlayerMobile pm = (PlayerMobile)m;
 			if (pm.PublicInfo == true)
 			{
-				string sEvent = m.Name + " " + sTitle + " " + sLoot + " " + sBone + " of " + sBox + "#" + sDateString;
+				string sEvent = m.Name + " " + sTitle + " " + sLoot + " " + sBone + " de " + sBox + "#" + sDateString;
 				LoggingFunctions.LogEvent( sEvent, "Logging Quests" );
 			}
 
@@ -956,8 +1351,7 @@ namespace Server.Misc
 		public static string LogQuestChest( Mobile m, string sBox )
 		{
 			string sDateString = GetPlayerInfo.GetTodaysDate();
-			string sTitle = "the " + GetPlayerInfo.GetSkillTitle( m );
-			if ( m.Title != null ){ sTitle = m.Title; }
+			string sTitle = GetQuestPlayerTitle( m );
 
 			string sLoot = "encontrou";
 			switch( Utility.Random( 4 ) )
@@ -990,8 +1384,7 @@ namespace Server.Misc
 		public static string LogQuestMap( Mobile m, int sLevel, string chest )
 		{
 			string sDateString = GetPlayerInfo.GetTodaysDate();
-			string sTitle = "the " + GetPlayerInfo.GetSkillTitle( m );
-			if ( m.Title != null ){ sTitle = m.Title; }
+			string sTitle = GetQuestPlayerTitle( m );
 
 			string sLoot = "encontrou";
 			switch( Utility.Random( 4 ) )
@@ -1001,6 +1394,9 @@ namespace Server.Misc
 				case 2: sLoot = "desenterrou";	break;
 				case 3: sLoot = "escavou";		break;
 			}
+
+			if ( chest == "Treasure Chest" )
+				chest = "um Baú do Tesouro";
 
 			PlayerMobile pm = (PlayerMobile)m;
 			if (pm.PublicInfo == true)
@@ -1015,8 +1411,7 @@ namespace Server.Misc
 		public static string LogQuestSea( Mobile m, int sLevel, string sShip )
 		{
 			string sDateString = GetPlayerInfo.GetTodaysDate();
-			string sTitle = "the " + GetPlayerInfo.GetSkillTitle( m );
-			if ( m.Title != null ){ sTitle = m.Title; }
+			string sTitle = GetQuestPlayerTitle( m );
 
 			string sLoot = "pescou";
 			switch( Utility.Random( 4 ) )
@@ -1051,8 +1446,7 @@ namespace Server.Misc
 		public static string LogQuestKill( Mobile m, string sBox, Mobile t )
 		{
 			string sDateString = GetPlayerInfo.GetTodaysDate();
-			string sTitle = "the " + GetPlayerInfo.GetSkillTitle( m );
-			if ( m.Title != null ){ sTitle = m.Title; }
+			string sTitle = GetQuestPlayerTitle( m );
 
 			string sLoot = "";
 			string sWho = "";
@@ -1079,7 +1473,7 @@ namespace Server.Misc
 					case 3: sLoot = "completou uma recompensa por";	break;
 				}
 			}
-			if ( sBox == "assassin" )
+			if ( sBox == "assassin" || sBox == "m" )
 			{
 				sWho = " para a guilda";
 				switch( Utility.Random( 4 ) )
@@ -1091,7 +1485,7 @@ namespace Server.Misc
 				}
 			}
 			
-			sLoot = sLoot + " " + t.Name + " " + t.Title;
+			sLoot = sLoot + " " + t.Name + ( !String.IsNullOrEmpty( t.Title ) ? " " + t.Title : "" );
 
 			PlayerMobile pm = (PlayerMobile)m;
 			if (pm.PublicInfo == true)
@@ -1108,13 +1502,12 @@ namespace Server.Misc
 		public static string LogGeneric( Mobile m, string sText )
 		{
 			string sDateString = GetPlayerInfo.GetTodaysDate();
-			string sTitle = "the " + GetPlayerInfo.GetSkillTitle( m );
-			if ( m.Title != null ){ sTitle = m.Title; }
+			string sTitle = GetQuestPlayerTitle( m );
 
 			PlayerMobile pm = (PlayerMobile)m;
 			if (pm.PublicInfo == true)
 			{
-				string sEvent = m.Name + " " + sTitle + " " + sText + "#" + sDateString;
+				string sEvent = m.Name + " " + sTitle + " " + TranslateQuestText( sText ) + "#" + sDateString;
 				LoggingFunctions.LogEvent( sEvent, "Logging Quests" );
 			}
 
