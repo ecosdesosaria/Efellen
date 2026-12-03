@@ -483,7 +483,7 @@ namespace Server.Items
             }
             if (owner != from)
             {
-                from.SendMessage("This is not your book.");
+                from.SendMessage("Este não é o seu livro.");
                 return;
             }
 
@@ -498,7 +498,7 @@ namespace Server.Items
         {
             base.AddNameProperties(list);
             if (owner != null)
-                list.Add(1070722, "Belongs to " + owner.Name);
+                list.Add(1070722, "Pertence a " + owner.Name);
 
             list.Add(1049644, "Legend Lore: Level " + LegendLore.ToString());
         }

@@ -187,15 +187,15 @@ namespace Server.Items
 
 			if ( from.Blessed )
 			{
-				from.SendMessage( "You cannot open that while in this state." );
+				from.SendMessage( "Você não pode abrir isso enquanto estiver neste estado." );
 			}
 			else if ( !from.InRange( GetWorldLocation(), 2 ) )
 			{
-				from.SendMessage( "You will have to get closer to open that." );
+				from.SendMessage( "Você terá que se aproximar para abrir isso." );
 			}
 			else if ( monsters > 0 )
 			{
-				from.SendMessage( "You cannot open this with too many creatures around." );
+				from.SendMessage( "Você não pode abrir isto com muitas criaturas por perto." );
 			}
 			else if (	from.Backpack.FindItemByType( typeof ( SearchPage ) ) != null || 
 						from.Backpack.FindItemByType( typeof ( DDRelicTablet ) ) != null || 
@@ -234,7 +234,7 @@ namespace Server.Items
 					if ( envelope.SearchDungeon == Server.Misc.Worlds.GetRegionName( from.Map, from.Location ) && envelope.owner == from && ( envelope.DungeonMap == from.Map || envelope.DungeonMap == Server.Misc.Worlds.GetPCDefaultMap( from ) ) && envelope.MsgComplete == 0 )
 					{
 						envelope.MsgComplete = 1;
-						from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the " + envelope.SearchItem + ".");
+						from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o " + envelope.SearchItem + ".");
 						from.SendSound( 0x3D );
 						EmptyBox = 0;
 					}
@@ -260,25 +260,25 @@ namespace Server.Items
 						if ( cube.LocationKeyLaw == Server.Misc.Worlds.GetRegionName( from.Map, from.Location ) && cube.HasKeyLaw == 0 )
 						{
 							cube.HasKeyLaw = 1;
-							from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the Key of Law!");
+							from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou a Chave da Lei!");
 							from.SendSound( 0x3D );
-							LoggingFunctions.LogGeneric( from, "has found the Key of Law." );
+							LoggingFunctions.LogGeneric( from, "encontrou a Chave da Lei." );
 							EmptyBox = 0;
 						}
 						if ( cube.LocationKeyBalance == Server.Misc.Worlds.GetRegionName( from.Map, from.Location ) && cube.HasKeyBalance == 0 )
 						{
 							cube.HasKeyBalance = 1;
-							from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the Key of Balance!");
+							from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou a Chave do Equilíbrio!");
 							from.SendSound( 0x3D );
-							LoggingFunctions.LogGeneric( from, "has found the Key of Balance." );
+							LoggingFunctions.LogGeneric( from, "encontrou a Chave do Equilíbrio." );
 							EmptyBox = 0;
 						}
 						if ( cube.LocationKeyChaos == Server.Misc.Worlds.GetRegionName( from.Map, from.Location ) && cube.HasKeyChaos == 0 )
 						{
 							cube.HasKeyChaos = 1;
-							from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the Key of Chaos!");
+							from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou a Chave do Caos!");
 							from.SendSound( 0x3D );
-							LoggingFunctions.LogGeneric( from, "has found the Key of Chaos." );
+							LoggingFunctions.LogGeneric( from, "encontrou a Chave do Caos." );
 							EmptyBox = 0;
 						}
 
@@ -289,57 +289,57 @@ namespace Server.Items
 							if ( cube.HasCrystalRed == 0 )
 							{
 								cube.HasCrystalRed = 1;
-								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the red Void Crystal!");
+								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o Cristal do Vazio vermelho!");
 								from.SendSound( 0x3D );
-								LoggingFunctions.LogGeneric( from, "has found the red Void Crystal." );
+								LoggingFunctions.LogGeneric( from, "encontrou o Cristal do Vazio vermelho." );
 								EmptyBox = 0;
 							}
 							else if ( cube.HasCrystalBlue == 0 )
 							{
 								cube.HasCrystalBlue = 1;
-								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the blue Void Crystal!");
+								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o Cristal do Vazio azul!");
 								from.SendSound( 0x3D );
-								LoggingFunctions.LogGeneric( from, "has found the blue Void Crystal." );
+								LoggingFunctions.LogGeneric( from, "encontrou o Cristal do Vazio azul." );
 								EmptyBox = 0;
 							}
 							else if ( cube.HasCrystalBlue == 0 )
 							{
 								cube.HasCrystalBlue = 1;
-								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the blue Void Crystal!");
+								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o Cristal do Vazio azul!");
 								from.SendSound( 0x3D );
-								LoggingFunctions.LogGeneric( from, "has found the blue Void Crystal." );
+								LoggingFunctions.LogGeneric( from, "encontrou o Cristal do Vazio azul." );
 								EmptyBox = 0;
 							}
 							else if ( cube.HasCrystalGreen == 0 )
 							{
 								cube.HasCrystalGreen = 1;
-								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the green Void Crystal!");
+								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o Cristal do Vazio verde!");
 								from.SendSound( 0x3D );
-								LoggingFunctions.LogGeneric( from, "has found the green Void Crystal." );
+								LoggingFunctions.LogGeneric( from, "encontrou o Cristal do Vazio verde." );
 								EmptyBox = 0;
 							}
 							else if ( cube.HasCrystalYellow == 0 )
 							{
 								cube.HasCrystalYellow = 1;
-								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the yellow Void Crystal!");
+								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o Cristal do Vazio amarelo!");
 								from.SendSound( 0x3D );
-								LoggingFunctions.LogGeneric( from, "has found the yellow Void Crystal." );
+								LoggingFunctions.LogGeneric( from, "encontrou o Cristal do Vazio amarelo." );
 								EmptyBox = 0;
 							}
 							else if ( cube.HasCrystalWhite == 0 )
 							{
 								cube.HasCrystalWhite = 1;
-								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the white Void Crystal!");
+								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o Cristal do Vazio branco!");
 								from.SendSound( 0x3D );
-								LoggingFunctions.LogGeneric( from, "has found the white Void Crystal." );
+								LoggingFunctions.LogGeneric( from, "encontrou o Cristal do Vazio branco." );
 								EmptyBox = 0;
 							}
 							else if ( cube.HasCrystalPurple == 0 )
 							{
 								cube.HasCrystalPurple = 1;
-								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the purple Void Crystal!");
+								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o Cristal do Vazio roxo!");
 								from.SendSound( 0x3D );
-								LoggingFunctions.LogGeneric( from, "has found the purple Void Crystal." );
+								LoggingFunctions.LogGeneric( from, "encontrou o Cristal do Vazio roxo." );
 								EmptyBox = 0;
 							}
 
@@ -365,11 +365,10 @@ namespace Server.Items
 					if ( egg.PieceLocation == Server.Misc.Worlds.GetRegionName( from.Map, from.Location ) )
 					{
 						bool pickNewEggSpot = false;
-						if ( egg.HavePotionA < 1 ){ pickNewEggSpot = true; egg.HavePotionA = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the elixir of the flame!"); from.SendSound( 0x3D ); EmptyBox = 0; }
-						else if ( egg.HavePotionB < 1 ){ pickNewEggSpot = true; egg.HavePotionB = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the potion of the earth!"); from.SendSound( 0x3D ); EmptyBox = 0; }
-						else if ( egg.HavePotionC < 1 ){ pickNewEggSpot = true; egg.HavePotionC = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the mixture of the sea!"); from.SendSound( 0x3D ); EmptyBox = 0; }
-						else if ( egg.HavePotionD < 1 ){ pickNewEggSpot = true; egg.HavePotionD = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the oil of the winds!"); from.SendSound( 0x3D ); EmptyBox = 0; }
-
+						if ( egg.HavePotionA < 1 ){ pickNewEggSpot = true; egg.HavePotionA = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o elixir da chama!"); from.SendSound( 0x3D ); EmptyBox = 0; }
+						else if ( egg.HavePotionB < 1 ){ pickNewEggSpot = true; egg.HavePotionB = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou a poção da terra!"); from.SendSound( 0x3D ); EmptyBox = 0; }
+						else if ( egg.HavePotionC < 1 ){ pickNewEggSpot = true; egg.HavePotionC = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou a mistura do mar!"); from.SendSound( 0x3D ); EmptyBox = 0; }
+						else if ( egg.HavePotionD < 1 ){ pickNewEggSpot = true; egg.HavePotionD = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o óleo dos ventos!"); from.SendSound( 0x3D ); EmptyBox = 0; }
 						if ( pickNewEggSpot )
 						{
 							egg.PieceRumor = Server.Items.CubeOnCorpse.GetRumor();
@@ -386,11 +385,10 @@ namespace Server.Items
 					if ( skull.PieceLocation == Server.Misc.Worlds.GetRegionName( from.Map, from.Location ) )
 					{
 						bool pickNewSpot = false;
-						if ( skull.HavePotionA < 1 ){ pickNewSpot = true; skull.HavePotionA = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the heart of the dead god!"); from.SendSound( 0x3D ); EmptyBox = 0; }
-						else if ( skull.HavePotionB < 1 ){ pickNewSpot = true; skull.HavePotionB = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the eye of the mad king!"); from.SendSound( 0x3D ); EmptyBox = 0; }
-						else if ( skull.HavePotionC < 1 ){ pickNewSpot = true; skull.HavePotionC = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the orb of the astral lich!"); from.SendSound( 0x3D ); EmptyBox = 0; }
-						else if ( skull.HavePotionD < 1 ){ pickNewSpot = true; skull.HavePotionD = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the mind of the planar ghost!"); from.SendSound( 0x3D ); EmptyBox = 0; }
-
+						if ( skull.HavePotionA < 1 ){ pickNewSpot = true; skull.HavePotionA = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o coração do deus morto!"); from.SendSound( 0x3D ); EmptyBox = 0; }
+						else if ( skull.HavePotionB < 1 ){ pickNewSpot = true; skull.HavePotionB = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o olho do rei louco!"); from.SendSound( 0x3D ); EmptyBox = 0; }
+						else if ( skull.HavePotionC < 1 ){ pickNewSpot = true; skull.HavePotionC = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o orbe do lich astral!"); from.SendSound( 0x3D ); EmptyBox = 0; }
+						else if ( skull.HavePotionD < 1 ){ pickNewSpot = true; skull.HavePotionD = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou a mente do fantasma planar!"); from.SendSound( 0x3D ); EmptyBox = 0; }
 						if ( pickNewSpot )
 						{
 							skull.PieceRumor = Server.Items.CubeOnCorpse.GetRumor();
@@ -407,11 +405,10 @@ namespace Server.Items
 					if ( prison.PieceLocation == Server.Misc.Worlds.GetRegionName( from.Map, from.Location ) )
 					{
 						bool pickNewprisonSpot = false;
-						if ( prison.HaveShardA < 1 ){ pickNewprisonSpot = true; prison.HaveShardA = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the shard of hellfire!"); from.SendSound( 0x3D ); EmptyBox = 0; }
-						else if ( prison.HaveShardB < 1 ){ pickNewprisonSpot = true; prison.HaveShardB = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the shard of the abyss!"); from.SendSound( 0x3D ); EmptyBox = 0; }
-						else if ( prison.HaveShardC < 1 ){ pickNewprisonSpot = true; prison.HaveShardC = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the shard of souls!"); from.SendSound( 0x3D ); EmptyBox = 0; }
-						else if ( prison.HaveShardD < 1 ){ pickNewprisonSpot = true; prison.HaveShardD = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the shard of the void!"); from.SendSound( 0x3D ); EmptyBox = 0; }
-
+						if ( prison.HaveShardA < 1 ){ pickNewprisonSpot = true; prison.HaveShardA = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o fragmento do fogo infernal!"); from.SendSound( 0x3D ); EmptyBox = 0; }
+						else if ( prison.HaveShardB < 1 ){ pickNewprisonSpot = true; prison.HaveShardB = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o fragmento do abismo!"); from.SendSound( 0x3D ); EmptyBox = 0; }
+						else if ( prison.HaveShardC < 1 ){ pickNewprisonSpot = true; prison.HaveShardC = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o fragmento das almas!"); from.SendSound( 0x3D ); EmptyBox = 0; }
+						else if ( prison.HaveShardD < 1 ){ pickNewprisonSpot = true; prison.HaveShardD = 1; from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o fragmento do vazio!"); from.SendSound( 0x3D ); EmptyBox = 0; }
 						if ( pickNewprisonSpot )
 						{
 							prison.PieceRumor = Server.Items.CubeOnCorpse.GetRumor();
@@ -443,7 +440,7 @@ namespace Server.Items
 									item = (Item)Activator.CreateInstance(itemType);
 									from.AddToBackpack ( item );
 									LoggingFunctions.LogFoundItemQuest( from, stone.SearchItem );
-									from.LocalOverheadMessage(MessageType.Emote, 1150, true, "You found the " + stone.SearchItem + ".");
+									from.LocalOverheadMessage(MessageType.Emote, 1150, true, "Você encontrou o " + stone.SearchItem + ".");
 									from.SendSound( 0x3D );
 								}
 							}
@@ -460,21 +457,21 @@ namespace Server.Items
 									fake.ItemID = item.ItemID;
 									fake.Hue = item.Hue;
 									fake.Weight = item.Weight;
-									fake.Name = "Fake " + stone.SearchItem;
+									fake.Name = "Falso " + stone.SearchItem;
 									item.Delete();
 									from.AddToBackpack ( fake );
 								}
-								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "The " + stone.SearchItem + " appears to be a fake.");
+								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "O " + stone.SearchItem + " parece ser falso.");
 								from.SendSound( 0x5B3 );
 							}
 							else
 							{
 								from.SendMessage( "" );
-								from.LocalOverheadMessage(MessageType.Emote, 0x916, true, "The tablet for the " + stone.SearchItem + " seems to be false.");
+								from.LocalOverheadMessage(MessageType.Emote, 0x916, true, "A tábua do " + stone.SearchItem + " parece ser falsa.");
 								from.PlaySound( 0x5B3 );
 							}
 
-							from.SendMessage( "The tablet crumbles to dust!" );
+							from.SendMessage( "A tábua se desfaz em pó!" );
 							stone.Delete();
 							EmptyBox = 0;
 						}
@@ -494,8 +491,8 @@ namespace Server.Items
 						{
 							from.PlaySound(0x249);
 							SearchPage.PickSearchLocation( page, page.SearchDungeon, from );
-							from.SendMessage( "You didn't find it, but you did get another clue." );
-							from.SendMessage( "so you update your notes for the new place to search." );
+							from.SendMessage( "Você não o encontrou, mas obteve outra pista." );
+							from.SendMessage( "então você atualiza suas anotações para o novo local a procurar." );
 							EmptyBox = 0;
 						}
 						else
@@ -520,7 +517,7 @@ namespace Server.Items
 								LoggingFunctions.LogScammedBySage( from, page.SearchItem );
 								int nGold = page.LegendPercent * 100;
 								string sGold = nGold.ToString();
-								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "The legend was false, but there was " + sGold + " gold in here.");
+								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "A lenda era falsa, mas havia " + sGold + " de ouro aqui.");
 								from.SendSound( 0x2E6 );
 								from.AddToBackpack ( new Gold( nGold ) );
 							}
@@ -542,14 +539,14 @@ namespace Server.Items
 									item.Delete();
 									from.AddToBackpack ( fake );
 								}
-								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "The " + page.SearchItem + " appears to be a fake.");
+								from.LocalOverheadMessage(MessageType.Emote, 1150, true, "O " + page.SearchItem + " parece ser falso.");
 								from.SendSound( 0x3D );
 							}
 							else
 							{
 								LoggingFunctions.LogScammedBySage( from, page.SearchItem );
 								from.SendMessage( "" );
-								from.LocalOverheadMessage(MessageType.Emote, 0x916, true, "The legends of the " + page.SearchItem + " seemed to be false.");
+								from.LocalOverheadMessage(MessageType.Emote, 0x916, true, "As lendas do " + page.SearchItem + " pareciam ser falsas.");
 								from.PlaySound( 0x249 );
 							}
 							scroll.Delete();
@@ -561,12 +558,12 @@ namespace Server.Items
 
 				if ( EmptyBox == 1 )
 				{
-					from.SendMessage( "The chest appears to be empty." );
+					from.SendMessage( "O baú parece estar vazio." );
 				}
 			}
 			else
 			{
-				from.SendMessage( "The chest appears to be empty." );
+				from.SendMessage( "O baú parece estar vazio." );
 			}
 		}
 

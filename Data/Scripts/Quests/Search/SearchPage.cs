@@ -70,12 +70,12 @@ namespace Server.Items
 
 			switch ( LegendLore )
 			{
-				case 1:	Name = "highly unlikely legend for " + from.Name;	break;
-				case 2:	Name = "unlikely legend for " + from.Name;	break;
-				case 3:	Name = "somewhat unlikely legend for " + from.Name;	break;
-				case 4:	Name = "somewhat reliable legend for " + from.Name;	break;
-				case 5:	Name = "reliable legend for " + from.Name;	break;
-				case 6:	Name = "highly reliable legend for " + from.Name;	break;
+				case 1:	Name = "lenda altamente improvável para " + from.Name;	break;
+				case 2:	Name = "lenda improvável para " + from.Name;	break;
+				case 3:	Name = "lenda um tanto improvável para " + from.Name;	break;
+				case 4:	Name = "lenda um tanto confiável para " + from.Name;	break;
+				case 5:	Name = "lenda confiável para " + from.Name;	break;
+				case 6:	Name = "lenda altamente confiável para " + from.Name;	break;
 			}
 
 			/// CHECK TO SEE IF THE NOTE IS FALSE OR TRUE
@@ -149,7 +149,7 @@ namespace Server.Items
 		{
 			if ( !IsChildOf( e.Backpack ) ) 
 			{
-				e.SendMessage( "This must be in your backpack to read." );
+				e.SendMessage( "Isto deve estar na sua mochila para ser lido." );
 			}
 			else
 			{
@@ -191,37 +191,37 @@ namespace Server.Items
 				}
 			}
 
-			string Word1 = "Legends";
+			string Word1 = "Lendas";
 			switch ( Utility.RandomMinMax( 1, 4 ) )
 			{
-				case 1:	Word1 = "Rumors"; break;
-				case 2:	Word1 = "Myths"; break;
-				case 3:	Word1 = "Tales"; break;
-				case 4:	Word1 = "Stories"; break;
+				case 1:	Word1 = "Rumores"; break;
+				case 2:	Word1 = "Mitos"; break;
+				case 3:	Word1 = "Contos"; break;
+				case 4:	Word1 = "Histórias"; break;
 			}
-			string Word2 = "lost";
+			string Word2 = "perdido";
 			switch ( Utility.RandomMinMax( 1, 4 ) )
 			{
-				case 1:	Word2 = "kept"; break;
-				case 2:	Word2 = "seen"; break;
-				case 3:	Word2 = "taken"; break;
-				case 4:	Word2 = "hidden"; break;
+				case 1:	Word2 = "guardado"; break;
+				case 2:	Word2 = "visto"; break;
+				case 3:	Word2 = "levado"; break;
+				case 4:	Word2 = "oculto"; break;
 			}
-			string Word3 = "deep in";
+			string Word3 = "nas profundezas de";
 			switch ( Utility.RandomMinMax( 1, 4 ) )
 			{
-				case 1:	Word3 = "within"; break;
-				case 2:	Word3 = "somewhere in"; break;
-				case 3:	Word3 = "somehow in"; break;
-				case 4:	Word3 = "far in"; break;
+				case 1:	Word3 = "dentro de"; break;
+				case 2:	Word3 = "em algum lugar em"; break;
+				case 3:	Word3 = "de alguma forma em"; break;
+				case 4:	Word3 = "muito longe em"; break;
 			}
-			string Word4 = "centuries ago";
+			string Word4 = "séculos atrás";
 			switch ( Utility.RandomMinMax( 1, 4 ) )
 			{
-				case 1:	Word4 = "thousands of years ago"; break;
-				case 2:	Word4 = "decades ago"; break;
-				case 3:	Word4 = "millions of years ago"; break;
-				case 4:	Word4 = "many years ago"; break;
+				case 1:	Word4 = "milhares de anos atrás"; break;
+				case 2:	Word4 = "décadas atrás"; break;
+				case 3:	Word4 = "milhões de anos atrás"; break;
+				case 4:	Word4 = "muitos anos atrás"; break;
 			}
 
 			string sMessage = 
@@ -242,9 +242,9 @@ namespace Server.Items
 
 			string OldMessage = "<br><br><br><br><br><br>" + scroll.SearchMessage;
 
-			scroll.SearchMessage = scroll.SearchItem + "<br><br>" + Word1 + " tell of the " + scroll.SearchItem + " being " + Word2 + " " + Word3;
-			scroll.SearchMessage = scroll.SearchMessage + " " + scroll.SearchDungeon + " " + Word4 + " by " + QuestCharacters.QuestGiver() + ".";
-			scroll.SearchMessage = scroll.SearchMessage + " in " + scroll.SearchWorld + " at the below sextant coordinates.<br><br>" + EntranceLocation + OldMessage;
+			scroll.SearchMessage = scroll.SearchItem + "<br><br>" + Word1 + " falam do " + scroll.SearchItem + " sendo " + Word2 + " " + Word3;
+			scroll.SearchMessage = scroll.SearchMessage + " " + scroll.SearchDungeon + " " + Word4 + " por " + QuestCharacters.QuestGiver() + ".";
+			scroll.SearchMessage = scroll.SearchMessage + " em " + scroll.SearchWorld + " nas coordenadas de sextante abaixo.<br><br>" + EntranceLocation + OldMessage;
 
 			scroll.InvalidateProperties();
 		}
@@ -299,6 +299,7 @@ namespace Server.Items
             writer.Write( SearchType );
             writer.Write( SearchItem );
             writer.Write( LegendReal );
+
             writer.Write( LegendPercent );
 		}
 
