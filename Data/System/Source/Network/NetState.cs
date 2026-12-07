@@ -868,8 +868,14 @@ namespace Server.Network {
 					if ( m_Encoder != null )
 						m_Encoder.DecodeIncomingPacket( this, ref buffer, ref byteCount );
 
-					lock ( m_Buffer )
-						m_Buffer.Enqueue( buffer, 0, byteCount );
+					ByteQueue q = m_Buffer;
+					if ( q == null ) {
+						Dispose( false );
+						return;
+					}
+
+					lock ( q )
+						q.Enqueue( buffer, 0, byteCount );
 
 					m_MessagePump.OnReceive( this );
 
@@ -1053,13 +1059,19 @@ namespace Server.Network {
 		}
 
 		private bool m_Disposing;
+		private int m_DisposingFlag;
 
 		public void Dispose() {
 			Dispose( true );
 		}
 
 		public virtual void Dispose( bool flush ) {
-			if ( m_Socket == null || m_Disposing ) {
+			if ( Interlocked.Exchange( ref m_DisposingFlag, 1 ) != 0 ) {
+				return;
+			}
+
+			Socket sock = m_Socket;
+			if ( sock == null || m_Disposing ) {
 				return;
 			}
 
@@ -1069,13 +1081,13 @@ namespace Server.Network {
 				flush = Flush();
 
 			try {
-				m_Socket.Shutdown( SocketShutdown.Both );
+				sock.Shutdown( SocketShutdown.Both );
 			} catch ( SocketException ex ) {
 				TraceException( ex );
 			}
 
 			try {
-				m_Socket.Close();
+				sock.Close();
 			} catch ( SocketException ex ) {
 				TraceException( ex );
 			}
@@ -1085,7 +1097,6 @@ namespace Server.Network {
 
 			m_Socket = null;
 
-			m_Buffer = null;
 			m_RecvBuffer = null;
 
 #if Framework_4_0
@@ -1141,6 +1152,7 @@ namespace Server.Network {
 				ns.m_Gumps.Clear();
 				ns.m_Menus.Clear();
 				ns.m_HuePickers.Clear();
+				ns.m_Buffer = null;
 				ns.m_Account = null;
 				ns.m_ServerInfo = null;
 				ns.m_CityInfo = null;

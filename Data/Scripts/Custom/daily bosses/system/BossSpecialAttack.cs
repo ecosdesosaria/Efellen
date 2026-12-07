@@ -1031,6 +1031,7 @@ namespace Server.Custom.DailyBosses.System
                 Effects.PlaySound(m_Location, m_Map, 0x307);
 
                 // Damage anyone standing on this tile
+                List<Mobile> targets = new List<Mobile>();
                 IPooledEnumerable eable = m_Map.GetMobilesInRange(m_Location, 0);
                 foreach (Mobile m in eable)
                 {
@@ -1044,10 +1045,19 @@ namespace Server.Custom.DailyBosses.System
                             continue;
                     }
 
+                    targets.Add(m);
+                }
+                eable.Free();
+
+                for (int i = 0; i < targets.Count; i++)
+                {
+                    Mobile m = targets[i];
+                    if (m == null || m.Deleted || !m.Alive)
+                        continue;
+
                     AOS.Damage(m, m_Boss, m_Damage, m_PhysicalDmg, m_FireDmg, m_ColdDmg, m_PoisonDmg, m_EnergyDmg);
                     m.FixedParticles(0x3709, 10, 30, 5052, m_Hue, 0, EffectLayer.Waist);
                 }
-                eable.Free();
 
                 if (m_Visual != null && !m_Visual.Deleted)
                     m_Visual.Delete();
@@ -1349,6 +1359,7 @@ namespace Server.Custom.DailyBosses.System
                     if (boss == null || boss.Deleted || !boss.Alive || boss.Map == null)
                         return;
 
+                    List<Mobile> targets = new List<Mobile>();
                     IPooledEnumerable eable = map.GetMobilesInRange(center, 6);
 
                     foreach (Mobile m in eable)
@@ -1356,6 +1367,14 @@ namespace Server.Custom.DailyBosses.System
                         if (m == null || m.Deleted || !m.Alive || !m.Player)
                             continue;
 
+                        targets.Add(m);
+                    }
+
+                    eable.Free();
+
+                    for (int t = 0; t < targets.Count; t++)
+                    {
+                        Mobile m = targets[t];
                         for (int i = 0; i < 2; i++)
                         {
                             Point3D spawn = FindAdjacentTile(m, map);
@@ -1367,8 +1386,6 @@ namespace Server.Custom.DailyBosses.System
                             s.MoveToWorld(loc, boss.Map);
                         }
                     }
-
-                    eable.Free();
                 });
             });
         }
@@ -1405,6 +1422,7 @@ namespace Server.Custom.DailyBosses.System
                 if (boss == null || boss.Deleted || !boss.Alive || boss.Map == null || map == null || boss.Map != map)
                     return;
 
+                List<Mobile> targets = new List<Mobile>();
                 IPooledEnumerable eable = map.GetMobilesInRange(center, 6);
 
                 foreach (Mobile m in eable)
@@ -1416,6 +1434,17 @@ namespace Server.Custom.DailyBosses.System
                         continue;
 
                     if (!boss.CanBeHarmful(m, false))
+                        continue;
+
+                    targets.Add(m);
+                }
+
+                eable.Free();
+
+                for (int i = 0; i < targets.Count; i++)
+                {
+                    Mobile m = targets[i];
+                    if (m == null || m.Deleted || !m.Alive || m.Map != map)
                         continue;
 
                     Point3D dest = FindAdjacentTile(boss, map);

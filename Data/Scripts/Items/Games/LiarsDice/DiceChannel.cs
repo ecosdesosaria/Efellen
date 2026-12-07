@@ -156,10 +156,11 @@ namespace Server.LiarsDice
 		private void EventSink_Disconnected( DisconnectedEventArgs args ) {
 			Mobile m = args.Mobile;
 			//is the mobile already in game?
-			for (int i = 0; i < this.playerCnt; i++){
-				if(m == dicePlayers[i].getMobile() ){
+			for (int i = this.playerCnt - 1; i >= 0; i--){
+				if (i < dicePlayers.Count && m == dicePlayers[i].getMobile() ){
 					RemovePlayer(m,true);
 					SendMessageAllPlayers( "Player " +  m.Name + " has disconnected." );	
+					break;
 				}
 			}
 		}
@@ -235,6 +236,8 @@ namespace Server.LiarsDice
 		*/
 		public void RemovePlayer(Mobile m, bool exchangeBalance){	
 			int exitMobileIdx = GetCurrentDicePlayerIdx(m); 
+			if (exitMobileIdx < 0 || exitMobileIdx >= dicePlayers.Count)
+				return;
 			int prevExitPlayerIdx = GetPrevDicePlayerIdx(exitMobileIdx);
 			//make the next updated mobile idx
 			MobileDiceStstatus mds = dicePlayers[exitMobileIdx] ;
