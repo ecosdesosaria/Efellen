@@ -898,7 +898,7 @@ namespace Server.Mobiles
 			{
 				this.Body = 21;
 				this.Hue = 0x83F;
-				this.Name = "a Grande Serpente da Terra";
+				this.Name = "the Great Earth Serpent";
 				this.MyAlignment = "neutral";
 				this.Direction = Direction.East;
 				this.MyItemText = "do Equilíbrio";
