@@ -1,6 +1,10 @@
-[*]28 de Junho, 2026
-Dungeon Master
-ATENÇÃO! PATCH GRÁFICO REALIZADO EM 28/06/2026. ACESSE O SITE E BAIXE O PATCH!! OBRIGADO!
+[*]1 de Janeiro, 2027
+Hontano
+Feliz Ano Novo Pessoal! Obrigado por tudo o que vocês reportaram e derrotaram nesse ano que passou, e que venha muito mais nesse ano que começa!
+
+[*]30 de Dezembro, 2026
+Hontano
+Atualize o cliente! Agora temos um 'EcosPatcher', ou seja, quando houver atualização gráfica no cliente, vocês não precisam mais baixar patches. 
 
 [*]02 de Fevereiro, 2026
 Dungeon Master

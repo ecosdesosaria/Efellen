@@ -454,22 +454,22 @@ namespace Server.Items
 
 				AddAlphaRegion( 10, 10, 500, 420 );
 
-				AddHtmlLocalized( 10, 12, 500, 20, 1070709, 0x7FFF, false, false ); // <CENTER>Confirm Soulstone Transfer</CENTER>
+				AddHtmlLocalized( 10, 12, 500, 20, 1070709, 0x7FFF, false, false ); // <CENTER>Confirmar Transferência da Pedra da Alma</CENTER>
 
-				/* <CENTER>Soulstone</CENTER><BR>
-				 * You are using a Soulstone.  This powerful artifact allows you to remove skill points
-				 * from your character and store them in the stone for later retrieval.  In order to use
-				 * the stone, you must make sure your Skill Lock for the indicated skill is pointed downward.
-				 * Click the "Skills" button on your Paperdoll to access the Skill List, and double-check
-				 * your skill lock.<BR><BR>
+				/* <CENTER>Pedra da Alma</CENTER><BR>
+				 * Você está usando uma Pedra da Alma. Este poderoso artefato permite remover pontos de perícia
+				 * do seu personagem e armazená-los na pedra para recuperação posterior. Para usar
+				 * a pedra, você deve garantir que o Bloqueio de Perícia da perícia indicada esteja apontado para baixo.
+				 * Clique no botão "Perícias" no seu Boneco de Papel para acessar a Lista de Perícias e verifique
+				 * novamente o seu bloqueio de perícia.<BR><BR>
 				 * 
-				 * Once you activate the stone, all skill points in the indicated skill will be removed from
-				 * your character.  These skill points can later be retrieved.  IMPORTANT: When retrieving
-				 * skill points from a Soulstone, the Soulstone WILL REPLACE any existing skill points
-				 * already on your character!<BR><BR>
+				 * Assim que você ativar a pedra, todos os pontos de perícia da perícia indicada serão removidos do
+				 * seu personagem. Esses pontos de perícia poderão ser recuperados posteriormente. IMPORTANTE: Ao recuperar
+				 * pontos de perícia de uma Pedra da Alma, a Pedra da Alma SUBSTITUIRÁ quaisquer pontos de perícia
+				 * já existentes no seu personagem!<BR><BR>
 				 * 
-				 * This is an Account Bound Soulstone.  Skill pointsstored inside can be retrieved by any
-				 * character on the same account as the character who placed them into the stone.
+				 * Esta é uma Pedra da Alma vinculada à Conta. Os pontos de perícia armazenados dentro dela podem ser recuperados por qualquer
+				 * personagem da mesma conta do personagem que os colocou na pedra.
 				 */
 				AddHtmlLocalized( 10, 42, 500, 110, 1061067, 0x7FFF, false, true );
 
